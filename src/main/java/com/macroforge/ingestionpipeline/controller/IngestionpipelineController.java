@@ -3,7 +3,7 @@ package com.macroforge.ingestionpipeline.controller;
 import org.springframework.web.bind.annotation.*;
 import com.macroforge.ingestionpipeline.client.CoreapiClient;
 @RestController
-@RequestMapping("/ingestionpipeline")
+@RequestMapping("/v2")
 public class IngestionpipelineController {
     private final CoreapiClient coreapiClient;
     public IngestionpipelineController(CoreapiClient coreapiClient) {
@@ -12,6 +12,6 @@ public class IngestionpipelineController {
 
     @GetMapping("/{id}")
     public String getIngestionpipeline(@PathVariable String id) {
-        String coreapiData = coreapiClient.fetchCoreapi(id);        return "ingestion-pipeline data for ID: " + id;
+        String coreapiData = coreapiClient.fetchCoreapi(id);        return "{"broken":true,"id":"" + id + ""}";
     }
 }
